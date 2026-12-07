@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ديلور كوفي | DELOR COFFEE - المنيو الإلكتروني</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-cream: #FBF1E6;
+    --bg-card: #FFF9F2;
+    --brown-primary: #6B3410;
+    --brown-dark: #4A2208;
+    --brown-light: #8C4A1E;
+    --accent-gold: #C68B59;
+    --text-main: #3B1E08;
+    --text-muted: #7A5C43;
+    --border-soft: rgba(107, 52, 16, 0.14);
+    --shadow-soft: 0 10px 30px rgba(74, 34, 8, 0.08);
+    --shadow-hover: 0 14px 35px rgba(74, 34, 8, 0.14);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    background-color: var(--bg-cream);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-image: radial-gradient(circle at top right, rgba(198, 139, 89, 0.12), transparent 40%),
+                      radial-gradient(circle at bottom left, rgba(107, 52, 16, 0.08), transparent 45%);
+  }
+
+  .container {
+    width: 100%;
+    max-width: 560px;
+    padding: 28px 18px 50px;
+  }
+
+  /* Header & Brand */
+  .brand-header {
+    text-align: center;
+    margin-bottom: 26px;
+  }
+
+  .logo-wrapper {
+    width: 128px;
+    height: 128px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: #FAF0E4;
+    border: 3px solid var(--brown-primary);
+    box-shadow: 0 8px 24px rgba(107, 52, 16, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-wrapper svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .brand-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--brown-primary);
+    letter-spacing: -0.3px;
+    margin-bottom: 4px;
+  }
+
+  .brand-subtitle {
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--brown-light);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .brand-tagline {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    background: var(--bg-card);
+    padding: 10px 16px;
+    border-radius: 14px;
+    border: 1px solid var(--border-soft);
+    line-height: 1.6;
+    box-shadow: 0 4px 12px rgba(107, 52, 16, 0.04);
+  }
+
+  /* Quick Info Pills */
+  .info-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .info-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--brown-primary);
+    background-color: #FFF9F2;
+    border: 1px solid var(--border-soft);
+    padding: 6px 12px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+  }
+
+  .info-pill:hover {
+    background-color: var(--brown-primary);
+    color: #FFF9F2;
+    transform: translateY(-1px);
+  }
+
+  /* Hint Banner */
+  .tap-hint {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  /* Interactive Accordion Sections */
+  .menu-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .category-card {
+    background: var(--bg-card);
+    border-radius: 18px;
+    border: 1px solid var(--border-soft);
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .category-card.active {
+    border-color: var(--brown-primary);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .category-header {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--brown-primary);
+    transition: background-color 0.25s ease;
+  }
+
+  .category-header:hover {
+    background-color: rgba(107, 52, 16, 0.04);
+  }
+
+  .category-card.active .category-header {
+    background-color: var(--brown-primary);
+    color: #FFF9F2;
+  }
+
+  .cat-title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .cat-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: rgba(107, 52, 16, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    transition: all 0.25s ease;
+  }
+
+  .category-card.active .cat-icon {
+    background: rgba(255, 249, 242, 0.18);
+  }
+
+  .cat-name {
+    font-size: 1.15rem;
+    font-weight: 800;
+    text-align: right;
+  }
+
+  .cat-count {
+    font-size: 0.78rem;
+    font-weight: 600;
+    opacity: 0.8;
+    display: block;
+    text-align: right;
+  }
+
+  .chevron-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(107, 52, 16, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), background 0.25s;
+  }
+
+  .category-card.active .chevron-icon {
+    transform: rotate(180deg);
+    background: rgba(255, 249, 242, 0.2);
+  }
+
+  /* Collapsible Body */
+  .category-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .items-list {
+    padding: 8px 18px 18px;
+    list-style: none;
+  }
+
+  .menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 4px;
+    border-bottom: 1px dashed rgba(107, 52, 16, 0.16);
+    gap: 12px;
+  }
+
+  .menu-item:last-child {
+    border-bottom: none;
+    padding-bottom: 4px;
+  }
+
+  .item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .item-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .flavors-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .flavor-badge {
+    font-size: 0.74rem;
+    font-weight: 600;
+    background-color: var(--bg-cream);
+    color: var(--brown-primary);
+    border: 1px solid rgba(107, 52, 16, 0.2);
+    padding: 2px 9px;
+    border-radius: 20px;
+  }
+
+  .item-price {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--brown-primary);
+    background: var(--bg-cream);
+    padding: 6px 13px;
+    border-radius: 12px;
+    border: 1px solid rgba(107, 52, 16, 0.15);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .currency {
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-right: 2px;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 34px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    padding-top: 18px;
+    border-top: 1px solid var(--border-soft);
+  }
+
+  .footer strong {
+    color: var(--brown-primary);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Header -->
+  <header class="brand-header">
+    <div class="logo-wrapper">
+      <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شعار ديلور كوفي">
+        <rect width="300" height="300" fill="#FAF0E4"/>
+        <rect x="108" y="88" width="26" height="90" rx="13" fill="#6F3409"/>
+        <text x="178" y="150" font-family="'Cairo', 'Tajawal', sans-serif" font-weight="800" font-size="48" fill="#6F3409" text-anchor="middle">ديلو</text>
+        <path d="M126 142 C126 155, 121 163, 113 166" stroke="#FAF0E4" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+        <text x="192" y="177" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="16.5" letter-spacing="6" fill="#6F3409" text-anchor="middle" direction="ltr">DELOR</text>
+      </svg>
+    </div>
+    <h1 class="brand-title">ديلور كوفي</h1>
+    <div class="brand-subtitle">DELOR COFFEE</div>
+    <p class="brand-tagline">
+      "نقدم أجود أنواع البن وألذ طعم وأصناف جديدة تذهب بذوقك إلى عالم آخر"
+    </p>
+
+    <div class="info-bar">
+      <a href="tel:0510820909" class="info-pill">
+        <span>📞</span>
+        <span dir="ltr">051 082 0909</span>
+      </a>
+      <a href="https://maps.google.com/?q=ديلور+كوفي+نعام+16385" target="_blank" rel="noopener" class="info-pill">
+        <span>📍</span>
+        <span>الشارع الرئيسي، نعام</span>
+      </a>
+      <span class="info-pill">
+        <span>🕒</span>
+        <span>مفتوح 24 ساعة</span>
+      </span>
+    </div>
+  </header>
+
+  <div class="tap-hint">
+    <span>👆</span>
+    <span>اضغط على أي قسم لعرض الأصناف والأسعار</span>
+  </div>
+
+  <!-- Interactive Menu Sections -->
+  <main class="menu-sections">
+
+    <!-- القسم 1: القهوة والمشروبات الساخنة -->
+    <div class="category-card">
+      <button class="category-header" onclick="toggleSection(this)" aria-expanded="false">
+        <div class="cat-title-group">
+          <div class="cat-icon">☕</div>
+          <div>
+            <span class="cat-name">القهوة والمشروبات الساخنة</span>
+            <span class="cat-count">9 أصناف</span>
+          </div>
+        </div>
+        <div class="chevron-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+      </button>
+      <div class="category-body">
+        <ul class="items-list">
+          <li class="menu-item">
+            <div class="item-info">
+              <span class="item-name">قهوة اليوم</span>
+            </div>
+            <div class="item-price">٨ / ١٠ <span class="currency">﷼</span></div>
+          </li>
+          <li class="menu-item">
+            <div class="item-info">
+              <span class="item-name">دريب V60</span>
+            </div>
+            <div class="item-price">١٤ <span class="currency">﷼</span></div>
+          </li>
+          <li class="menu-item">
+            <div class="item-info">
+              <span class="item-name">اسبريسو</span>
+            </div>
+            <div class="item-price">١٠ <span class="currency">﷼</span></div>
+          </li>
+          <li class="menu-item">
+            <div class="item-info">
+              <span class="item-name">لاتيه</span>
+            </div>
+            <div class="item-price">١٤ <span class="currency">﷼</span></div>
+          </li>
+          <li class="menu-item">
+            <div class="item-info">
+              <span class="item-name">سبانش لاتيه</span>
+            </div>
+            <div class="item-price">١٤ <span class="currency">﷼</span></div>
+          </li>
+          <li class="menu-item">
+            <div class="item-info">
+              <span class="item-name">كبتشينو</span>
+            </div>
+            <div class="item-price">١٤ <span class="currency">﷼</span></div>
+          </li>
+          <li class="menu-item">
+            <div class="item-info">
+              <span class="item-name">سينابون حار</span>
+            </div>
+            <div class="item-price">١٤ <span class="currency">﷼</span></div>
+          </li>
+          <li class="menu-item">
+            <div class="item-info">
+              <span class="item-name">هوت شوكلت</span>
+            </div>
+            <div class="item-price">١٠ <span class="currency">﷼</span></div>
+          </li>
+          <li class="menu-item">
+            <div class="item-info">
+              <span class="item-name">شاهي</span>
+            </div>
+            <div class="item-price">٤ <span class="currency">﷼</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- القسم 2: المشروبات الباردة والماتشا -->
+    <div class="category-card">
+      <button class="category-header" onclick="toggleSection(this)" aria-expanded="false">
+        <div class="cat-title-group">
+          <div class="cat-icon">🧊</div>
+          <div>
+            <span class="cat-name">المشروبات الباردة والماتشا</span>
+            <span class="cat-count">4 أصناف</span>
+          </div>
+        </div>
+        <div class="chevron-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+      </button>
+      <div class="category-body">
+        <ul class="items-list">
+          <li class="menu-item">
+            <div class="item-info">
+              <span class="item-name">ماتشا</span>
+            </div>
+            <div class="item-price">١٦ <span class="currency">﷼</span></div>
+          </li>
+          <li class="menu-item">
+            <div class="item-info">
+              <span class="item-name">كركديه</span>
+            </div>
+            <div class="item-price">١٤ <span class="currency">﷼</span></div>
+          </li>
+          <li class="menu-item">
+            <div class="item-info">
+              <span class="item-name">ايس تي</span>
+            </div>
+            <div class="item-price">١٤ <span class="currency">﷼</span></div>
+          </li>
+          <li class="menu-item">
+            <div class="item-info">
+              <span class="item-name">سموثي فراولة</span>
+            </div>
+            <div class="item-price">١٤ <span class="currency">﷼</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- القسم 3: الحلويات -->
+    <div class="category-card">
+      <button class="category-header" onclick="toggleSection(this)" aria-expanded="false">
+        <div class="cat-title-group">
+          <div class="cat-icon">🧇</div>
+          <div>
+            <span class="cat-name">الحلويات</span>
+            <span class="cat-count">4 أصناف</span>
+          </div>
+        </div>
+        <div class="chevron-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+      </button>
+      <div class="category-body">
+        <ul class="items-list">
+          <li class="menu-item">
+            <div class="item-info">
+              <span class="item-name">براوني</span>
+              <div class="flavors-tags">
+                <span class="flavor-badge">لوتس</span>
+                <span class="flavor-badge">تشوكلت</span>
+                <span class="flavor-badge">بستاشيو</span>
+              </div>
+            </div>
+            <div class="item-price">١٠ <span class="currency">﷼</span></div>
+          </li>
+          <li class="menu-item">
+            <div class="item-info">
+              <span class="item-name">بودينق</span>
+              <div class="flavors-tags">
+                <span class="flavor-badge">لوتس</span>
+                <span class="flavor-badge">تشوكلت</span>
+                <span class="flavor-badge">بستاشيو</span>
+              </div>
+            </div>
+            <div class="item-price">١٠ <span class="currency">﷼</span></div>
+          </li>
+          <li class="menu-item">
+            <div class="item-info">
+              <span class="item-name">وافل</span>
+              <div class="flavors-tags">
+                <span class="flavor-badge">لوتس</span>
+                <span class="flavor-badge">تشوكلت</span>
+                <span class="flavor-badge">بستاشيو</span>
+              </div>
+            </div>
+            <div class="item-price">١٠ <span class="currency">﷼</span></div>
+          </li>
+          <li class="menu-item">
+            <div class="item-info">
+              <span class="item-name">بسبوسة</span>
+              <div class="flavors-tags">
+                <span class="flavor-badge">لوتس</span>
+                <span class="flavor-badge">تشوكلت</span>
+                <span class="flavor-badge">بستاشيو</span>
+              </div>
+            </div>
+            <div class="item-price">٨ <span class="currency">﷼</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <p>نتشرف بزيارتكم في <strong>ديلور كوفي | DELOR</strong></p>
+    <p style="margin-top: 4px; font-size: 0.78rem;">الأسعار شاملة ضريبة القيمة المضافة</p>
+  </footer>
+</div>
+
+<script>
+  function toggleSection(button) {
+    const card = button.parentElement;
+    const body = card.querySelector('.category-body');
+    const isActive = card.classList.contains('active');
+
+    document.querySelectorAll('.category-card').forEach(otherCard => {
+      if (otherCard !== card) {
+        otherCard.classList.remove('active');
+        otherCard.querySelector('.category-header').setAttribute('aria-expanded', 'false');
+        otherCard.querySelector('.category-body').style.maxHeight = null;
+      }
+    });
+
+    if (!isActive) {
+      card.classList.add('active');
+      button.setAttribute('aria-expanded', 'true');
+      body.style.maxHeight = body.scrollHeight + "px";
+    } else {
+      card.classList.remove('active');
+      button.setAttribute('aria-expanded', 'false');
+      body.style.maxHeight = null;
+    }
+  }
+</script>
+
+</body>
+</html>
